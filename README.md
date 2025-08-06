@@ -7,13 +7,13 @@ A demonstration of using LLM-generated labels to train efficient classifiers for
 This repository demonstrates a practical approach to content classification at scale:
 
 1. **Use an LLM to label a small sample** of your data with high quality
-2. **Train a smaller, specialized model** (like RoBERTa) on those labels
+2. **Train a smaller, specialized model** for text in -> label out
 3. **Apply the trained model** to millions of items at high speed
 4. **Analyze and filter** your data based on the classifications
 
 ### Why This Approach?
 
-- **LLMs are accurate but expensive**: GPT-4/Claude can provide excellent labels but are slow and costly at scale
+- **LLMs are accurate but expensive**: Claude/GPT/Gemini can provide excellent labels but are slow and costly at scale
 - **Specialized models are fast**: A fine-tuned RoBERTa can process thousands of items per second on a GPU
 - **Best of both worlds**: LLM-quality labels with specialized model efficiency
 
@@ -93,6 +93,10 @@ But the pipeline works on smaller hardware - just adjust the parameters accordin
 pip install transformers datasets torch scikit-learn pandas tqdm
 # Install DuckDB from https://duckdb.org/docs/installation
 ```
+
+## 📥 Data Requirements
+
+To run this code, you'll need to download the Farcaster data from: https://huggingface.co/datasets/jc4p/farcaster-casts
 
 ## 📊 Data Format
 
